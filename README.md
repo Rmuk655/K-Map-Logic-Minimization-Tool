@@ -1,6 +1,6 @@
 # K-Map Logic Minimization Tool
 
-An interactive browser tool for the Digital Circuits course (EE1202, IIT Hyderabad). Enter a truth table for 1 to 5 variables and it produces the Karnaugh map, minimized Sum-of-Products and Product-of-Sums expressions, and a Verilog module with a matching testbench.
+An interactive browser tool for two-level logic minimization. Enter a truth table for 1 to 5 variables and it produces the Karnaugh map, minimized Sum-of-Products and Product-of-Sums expressions, and a Verilog module with a matching testbench.
 
 **[Try it live](https://rmuk655.github.io/K-Map-Logic-Minimization-Tool/)**: no install, runs entirely in the browser.
 
@@ -32,7 +32,7 @@ flowchart LR
 The live version above needs nothing. To run a local copy: the page loads React, Tailwind and Babel from CDNs, so it needs an internet connection and no build step. Serve the folder over HTTP (browsers often block loading `project.jsx` from `file://`):
 
 ```bash
-cd "DC Project"
+cd kmap-minimizer
 python3 -m http.server 8000
 # open http://localhost:8000/index.html
 ```
@@ -52,8 +52,8 @@ iverilog -o sim module.v testbench.v && vvp sim
 
 | File | Role |
 |---|---|
-| `DC Project/index.html` | Page shell; loads React 18, Tailwind and Babel standalone |
-| `DC Project/project.jsx` | Quine-McCluskey solver, K-map layout, SOP/POS and Verilog generators, React UI |
+| `kmap-minimizer/index.html` | Page shell; loads React 18, Tailwind and Babel standalone |
+| `kmap-minimizer/project.jsx` | Quine-McCluskey solver, K-map layout, SOP/POS and Verilog generators, React UI |
 
 The solver works on binary strings with `-` for eliminated variables: it repeatedly combines implicants that differ in one bit, collects the unmarked ones as prime implicants, then selects a cover. POS is obtained by minimizing the zeros of the function.
 
