@@ -61,8 +61,8 @@ The solver works on binary strings with `-` for eliminated variables: it repeate
 
 - Waveforms are not rendered in the page; run the generated testbench in a simulator.
 - Minimal-cover selection is heuristic, so on some functions the result may be correct but not the smallest possible.
-- Limited to 5 variables, as the problem statement requires.
+- Limited to 5 variables.
 
-## Original problem statement
+## Specification
 
 > Create an interactive web simulator which takes truth tables for up to 5 variables and then generates a K-map. Using sum of products or product of sums, minimize the resulting function and display Verilog code for the expression obtained and the logic circuit diagram corresponding to the truth table. Verilog code, logical circuit diagrams, test bench and waveforms must be included.

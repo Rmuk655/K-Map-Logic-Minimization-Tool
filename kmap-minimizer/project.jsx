@@ -5,7 +5,6 @@ const { useState, useMemo } = React;
 
 // Utilities
 const bin = (n, bits) => n.toString(2).padStart(bits, "0");
-const popcount = s => s.split("").filter(ch => ch === "1").length;
 
 // Quine-McCluskey implementation (basic, supports don't-cares '-')
 function combinePair(a, b) {
@@ -66,19 +65,6 @@ function covers(implicant, minterm) {
         if (implicant[i] !== minterm[i]) return false;
     }
     return true;
-}
-
-function expandMinterm(term) {
-    const results = [];
-    function rec(prefix, i) {
-        if (i === term.length) return results.push(prefix);
-        if (term[i] === "-") {
-            rec(prefix + "0", i + 1);
-            rec(prefix + "1", i + 1);
-        } else rec(prefix + term[i], i + 1);
-    }
-    rec("", 0);
-    return results;
 }
 
 function implicantToProduct(implicant, varNames) {
@@ -205,7 +191,6 @@ function drawLogicSVG(expr, width = 560, height = 120) {
 function App() {
     const [vars, setVars] = useState(4);
     const varNames = useMemo(() => Array.from({ length: vars }, (_, i) => String.fromCharCode(65 + i)), [vars]);
-    const total = 1 << vars;
     const makeInit = (v) => Array.from({ length: 1 << v }, (_, i) => ({ index: i, val: '0' }));
     const [table, setTable] = useState(makeInit(vars));
     const [lastResult, setLastResult] = useState(null);
